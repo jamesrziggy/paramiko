@@ -21,6 +21,7 @@ Useful functions used by the rest of paramiko.
 """
 
 
+import hmac
 import sys
 import struct
 import traceback
@@ -272,13 +273,7 @@ def get_logger(name):
 
 
 def constant_time_bytes_eq(a, b):
-    if len(a) != len(b):
-        return False
-    res = 0
-    # noinspection PyUnresolvedReferences
-    for i in range(len(a)):  # noqa: F821
-        res |= byte_ord(a[i]) ^ byte_ord(b[i])
-    return res == 0
+    return hmac.compare_digest(a, b)
 
 
 class ClosingContextManager:

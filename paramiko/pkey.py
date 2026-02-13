@@ -948,8 +948,11 @@ class PublicBlob:
         return ret
 
     def __eq__(self, other):
-        # Just piggyback on Message/BytesIO, since both of these should be one.
-        return self and other and self.key_blob == other.key_blob
+        if not isinstance(other, PublicBlob):
+            return NotImplemented
+        return self.key_blob == other.key_blob
 
     def __ne__(self, other):
-        return not self == other
+        if not isinstance(other, PublicBlob):
+            return NotImplemented
+        return self.key_blob != other.key_blob
